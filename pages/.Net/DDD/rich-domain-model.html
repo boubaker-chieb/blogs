@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rich Domain Model vs Anemic Model - .NET DDD</title>
+    <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+    <div class="post-card">
+        <!-- Header -->
+        <div class="header">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/7/7d/Microsoft_.NET_logo.svg" alt=".NET Logo" class="dotnet-icon">
+            <div class="title">Anemic Model vs Rich Model</div>
+            <div class="subtitle">Domain-Driven Design in .NET</div>
+        </div>
+
+        <!-- Code Comparison -->
+        <div class="code-comparison">
+            <!-- Anemic Model -->
+            <div class="code-panel">
+                <div class="panel-header">
+                    <div class="traffic-lights">
+                        <span class="light red"></span>
+                        <span class="light yellow"></span>
+                        <span class="light green"></span>
+                    </div>
+                    <span class="panel-title">❌ anemic-domain-model.cs</span>
+                </div>
+                <div class="code-content">
+                    <div class="code-line"><span class="line-number">1</span><span><span class="keyword">public class</span> <span class="type">Customer</span></span></div>
+                    <div class="code-line"><span class="line-number">2</span><span>{</span></div>
+                    <div class="code-line"><span class="line-number">3</span><span class="indent-1"><span class="keyword">public</span> <span class="type">string</span> <span class="property">Name</span> { <span class="keyword">get</span>; <span class="keyword">set</span>; }</span></span></div>
+                    <div class="code-line"><span class="line-number">4</span><span class="indent-1"><span class="keyword">public</span> <span class="type">string</span> <span class="property">Email</span> { <span class="keyword">get</span>; <span class="keyword">set</span>; }</span></span></div>
+                    <div class="code-line"><span class="line-number">5</span><span class="indent-1"><span class="keyword">public</span> <span class="type">bool</span> <span class="property">IsActive</span> { <span class="keyword">get</span>; <span class="keyword">set</span>; }</span></span></div>
+                    <div class="code-line"><span class="line-number">6</span><span>}</span></div>
+                    <div class="code-line"><span class="line-number">7</span><span></span></div>
+                    <div class="code-line"><span class="line-number">8</span><span><span class="comment">// Logic in services ❌</span></span></div>
+                    <div class="code-line"><span class="line-number">9</span><span><span class="keyword">public class</span> <span class="type">CustomerService</span></span></div>
+                    <div class="code-line"><span class="line-number">10</span><span>{</span></div>
+                    <div class="code-line"><span class="line-number">11</span><span class="indent-1"><span class="keyword">public void</span> <span class="method">Deactivate</span>(<span class="type">Customer</span> c)</span></span></div>
+                    <div class="code-line"><span class="line-number">12</span><span class="indent-1">{</span></span></div>
+                    <div class="code-line"><span class="line-number">13</span><span class="indent-2">c.<span class="property">IsActive</span> = <span class="keyword">false</span>;</span></span></div>
+                    <div class="code-line"><span class="line-number">14</span><span class="indent-1">}</span></span></div>
+                    <div class="code-line"><span class="line-number">15</span><span>}</span></div>
+                </div>
+            </div>
+
+            <!-- Rich Model -->
+            <div class="code-panel">
+                <div class="panel-header">
+                    <div class="traffic-lights">
+                        <span class="light red"></span>
+                        <span class="light yellow"></span>
+                        <span class="light green"></span>
+                    </div>
+                    <span class="panel-title">✅ rich-domain-model.cs</span>
+                </div>
+                <div class="code-content">
+                    <div class="code-line"><span class="line-number">1</span><span><span class="keyword">public class</span> <span class="type">Customer</span> : <span class="type">BaseEntity</span></span></div>
+                    <div class="code-line"><span class="line-number">2</span><span>{</span></div>
+                    <div class="code-line"><span class="line-number">3</span><span class="indent-1"><span class="keyword">public</span> <span class="type">string</span> <span class="property">Name</span> { <span class="keyword">get</span>; <span class="keyword">private set</span>; }</span></span></div>
+                    <div class="code-line"><span class="line-number">4</span><span class="indent-1"><span class="keyword">public</span> <span class="type">Email</span> <span class="property">Email</span> { <span class="keyword">get</span>; <span class="keyword">private set</span>; }</span></span></div>
+                    <div class="code-line"><span class="line-number">5</span><span class="indent-1"><span class="keyword">public</span> <span class="type">bool</span> <span class="property">IsActive</span> { <span class="keyword">get</span>; <span class="keyword">private set</span>; }</span></span></div>
+                    <div class="code-line"><span class="line-number">6</span><span></span></div>
+                    <div class="code-line"><span class="line-number">7</span><span class="indent-1"><span class="comment">// Business logic in entity ✅</span></span></span></div>
+                    <div class="code-line"><span class="line-number">8</span><span class="indent-1"><span class="keyword">public void</span> <span class="method">Deactivate</span>()</span></span></div>
+                    <div class="code-line"><span class="line-number">9</span><span class="indent-1">{</span></span></div>
+                    <div class="code-line"><span class="line-number">10</span><span class="indent-2"><span class="property">IsActive</span> = <span class="keyword">false</span>;</span></span></div>
+                    <div class="code-line"><span class="line-number">11</span><span class="indent-1">}</span></span></div>
+                    <div class="code-line"><span class="line-number">12</span><span></span></div>
+                    <div class="code-line"><span class="line-number">13</span><span class="indent-1"><span class="keyword">public void</span> <span class="method">Activate</span>() { <span class="comment">/*...*/</span> }</span></span></div>
+                    <div class="code-line"><span class="line-number">14</span><span>}</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Comparison Section -->
+        <div class="comparison-section">
+            <div class="comparison-grid">
+                <div class="comparison-column">
+                    <h3 class="anemic-title"><span class="icon">❌</span>Anemic Model</h3>
+                    <ul class="comparison-list anemic-list">
+                        <li><span class="icon">👎</span>Just data containers</li>
+                        <li><span class="icon">👎</span>No encapsulation</li>
+                        <li><span class="icon">👎</span>Logic in services</li>
+                        <li><span class="icon">👎</span>Easy to break rules</li>
+                    </ul>
+                </div>
+                <div class="comparison-column">
+                    <h3 class="rich-title"><span class="icon">✅</span>Rich Domain Model</h3>
+                    <ul class="comparison-list rich-list">
+                        <li><span class="icon">👍</span>Behavior + Data</li>
+                        <li><span class="icon">👍</span>Strong encapsulation</li>
+                        <li><span class="icon">👍</span>Self-validating</li>
+                        <li><span class="icon">👍</span>Domain language</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div class="author-info">
+                <img src="https://www.boubaker.dev/me.png" alt="Boubaker CHIEB" class="author-avatar">
+                <div class="author-text">
+                    <div class="author-name">Boubaker CHIEB</div>
+                    <div class="author-title">Full Stack Developer | .NET & Angular</div>
+                </div>
+            </div>
+            <div class="tags">
+                <span class="tag">#DotNet</span>
+                <span class="tag">#CSharp</span>
+                <span class="tag">#DDD</span>
+                <span class="tag">#CleanCode</span>
+                <span class="tag">#SOLID</span>
+                <span class="tag">#BestPractices</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

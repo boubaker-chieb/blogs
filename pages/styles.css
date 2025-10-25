@@ -1,0 +1,288 @@
+/* LinkedIn Post Global Styles */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #1a1a1a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Post Card Container */
+.post-card {
+    width: 1080px;
+    height: 1080px;
+    background: #2d2d30;
+    border-radius: 0;
+    position: relative;
+    overflow: hidden;
+    display: inline-table;
+}
+
+/* Header Section */
+.header {
+    text-align: center;
+    padding: 50px 60px 30px;
+}
+
+.dotnet-icon {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 20px;
+    display: block;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+}
+
+.title {
+    font-size: 48px;
+    font-weight: 700;
+    color: #ff69b4;
+    margin-bottom: 10px;
+    letter-spacing: -1px;
+}
+
+.subtitle {
+    font-size: 36px;
+    color: #ff88cc;
+    font-weight: 400;
+}
+
+/* Code Comparison Section */
+.code-comparison {
+    display: flex;
+    gap: 20px;
+    padding: 0 40px;
+    margin-top: 30px;
+}
+
+.code-panel {
+    flex: 1;
+    background: #1e1e1e;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.panel-header {
+    background: #2d2d30;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid #3e3e42;
+}
+
+.traffic-lights {
+    display: flex;
+    gap: 6px;
+}
+
+.light {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.light.red { 
+    background: #ff5f56; 
+}
+
+.light.yellow { 
+    background: #ffbd2e; 
+}
+
+.light.green { 
+    background: #27c93f; 
+}
+
+.panel-title {
+    color: #cccccc;
+    font-size: 13px;
+    margin-left: 10px;
+}
+
+.code-content {
+    padding: 20px;
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #d4d4d4;
+    height: 420px;
+    overflow: hidden;
+}
+
+.code-line {
+    display: flex;
+    gap: 15px;
+}
+
+.line-number {
+    color: #858585;
+    text-align: right;
+    min-width: 25px;
+    user-select: none;
+}
+
+/* Code Indentation */
+.indent-1 { 
+    margin-left: 20px; 
+}
+
+.indent-2 { 
+    margin-left: 40px; 
+}
+
+/* Syntax Highlighting */
+.keyword { 
+    color: #569cd6; 
+}
+
+.type { 
+    color: #4ec9b0; 
+}
+
+.string { 
+    color: #ce9178; 
+}
+
+.comment { 
+    color: #6a9955; 
+}
+
+.method { 
+    color: #dcdcaa; 
+}
+
+.property { 
+    color: #9cdcfe; 
+}
+
+/* Comparison Section */
+.comparison-section {
+    padding: 20px 60px 110px 60px;
+    margin-top: 20px;
+}
+
+.comparison-grid {
+    display: flex;
+    gap: 40px;
+    justify-content: space-between;
+}
+
+.comparison-column {
+    flex: 1;
+}
+
+.comparison-column h3 {
+    font-size: 26px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.anemic-title {
+    color: #ff6b6b;
+}
+
+.rich-title {
+    color: #51cf66;
+}
+
+.comparison-list {
+    list-style: none;
+    padding: 0;
+}
+
+.comparison-list li {
+    padding: 6px 0;
+    font-size: 16px;
+    line-height: 1.4;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.anemic-list li {
+    color: #ff8787;
+}
+
+.rich-list li {
+    color: #69db7c;
+}
+
+.icon {
+    font-size: 20px;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+/* Footer Section */
+.footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 20px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.author-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.author-avatar {
+    width: 50px;
+    height: 50px;
+    background: #ff69b4;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.author-text {
+    text-align: left;
+}
+
+.author-name {
+    font-size: 20px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.author-title {
+    font-size: 13px;
+    color: #cccccc;
+}
+
+.tags {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.tag {
+    background: rgba(255, 105, 180, 0.3);
+    color: #ff88cc;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
