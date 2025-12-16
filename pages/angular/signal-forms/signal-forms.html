@@ -23,78 +23,90 @@
 
         <!-- Code Comparison -->
         <div class="code-comparison">
-            <!-- Signal Form Creation -->
-            <div class="code-panel">
-                <div class="panel-header">
-                    <div class="traffic-lights">
-                        <span class="light red"></span>
-                        <span class="light yellow"></span>
-                        <span class="light green"></span>
+            <!-- Column 1 -->
+            <div style="flex: 1; display: flex; flex-direction: column;">
+                <!-- Code Block 1: Signal Form Creation -->
+                <div class="code-panel">
+                    <div class="panel-header">
+                        <div class="traffic-lights">
+                            <span class="light red"></span>
+                            <span class="light yellow"></span>
+                            <span class="light green"></span>
+                        </div>
                     </div>
-                </div>
-                <div class="code-content">
-                    <div class="code-line"><span class="line-number">1</span><span>signInModel = <span class="method">signal</span>&lt;<span class="type">SignInData</span>&gt;({</span></div>
-                    <div class="code-line"><span class="line-number">2</span><span class="indent-1">email: <span class="string">''</span>,</span></div>
-                    <div class="code-line"><span class="line-number">3</span><span class="indent-1">pseudo: <span class="string">''</span>,</span></div>
-                    <div class="code-line"><span class="line-number">4</span><span class="indent-1">password: <span class="string">''</span>,</span></div>
-                    <div class="code-line"><span class="line-number">5</span><span>});</span></div>
-                    <div class="code-line"><span class="line-number">6</span><span></span></div>
-                    <div class="code-line"><span class="line-number">7</span><span>form = <span class="method">form</span>(<span class="keyword">this</span>.signInModel);</span></div>
+                    <div class="code-content">
+                        <div class="code-line"><span class="line-number">1</span><span>signInModel = <span class="method">signal</span>&lt;<span class="type">SignInData</span>&gt;({</span></div>
+                        <div class="code-line"><span class="line-number">2</span><span class="indent-1">email: <span class="string">''</span>,</span></div>
+                        <div class="code-line"><span class="line-number">3</span><span class="indent-1">pseudo: <span class="string">''</span>,</span></div>
+                        <div class="code-line"><span class="line-number">4</span><span class="indent-1">password: <span class="string">''</span>,</span></div>
+                        <div class="code-line"><span class="line-number">5</span><span>});</span></div>
+                        <div class="code-line"><span class="line-number">6</span><span></span></div>
+                        <div class="code-line"><span class="line-number">7</span><span>form = <span class="method">form</span>(<span class="keyword">this</span>.signInModel, (schemaPath) =&gt; {</span></div>
+                        <div class="code-line"><span class="line-number">8</span><span class="indent-1"><span class="comment">// Email validators</span></span></div>
+                        <div class="code-line"><span class="line-number">9</span><span class="indent-1"><span class="method">required</span>(schemaPath.email);</span></div>
+                        <div class="code-line"><span class="line-number">10</span><span class="indent-1"><span class="method">email</span>(schemaPath.email);</span></div>
+                        <div class="code-line"><span class="line-number">11</span><span class="indent-1"><span class="comment">// Pseudo validators</span></span></div>
+                        <div class="code-line"><span class="line-number">12</span><span class="indent-1"><span class="method">required</span>(schemaPath.pseudo);</span></div>
+                        <div class="code-line"><span class="line-number">13</span><span class="indent-1"><span class="method">minLength</span>(schemaPath.pseudo, <span class="string">5</span>);</span></div>
+                        <div class="code-line"><span class="line-number">14</span><span class="indent-1"><span class="comment">// Password validators</span></span></div>
+                        <div class="code-line"><span class="line-number">15</span><span class="indent-1"><span class="method">required</span>(schemaPath.password);</span></div>
+                        <div class="code-line"><span class="line-number">16</span><span class="indent-1"><span class="method">minLength</span>(schemaPath.password, <span class="string">8</span>);</span></div>
+                        <div class="code-line"><span class="line-number">17</span><span>});</span></div>
+                    </div>
                 </div>
             </div>
 
-            <!-- Bind to HTML -->
-            <div class="code-panel">
-                <div class="panel-header">
-                    <div class="traffic-lights">
-                        <span class="light red"></span>
-                        <span class="light yellow"></span>
-                        <span class="light green"></span>
+            <!-- Column 2 -->
+            <div style="flex: 1; display: flex; flex-direction: column; gap: 20px;">
+                <!-- Row 1: Code Block 2 - Bind to HTML -->
+                <div class="code-panel">
+                    <div class="panel-header">
+                        <div class="traffic-lights">
+                            <span class="light red"></span>
+                            <span class="light yellow"></span>
+                            <span class="light green"></span>
+                        </div>
+                    </div>
+                    <div class="code-content">
+                        <div class="code-line"><span class="line-number">1</span><span><span class="comment">&lt;!-- Bin to html input --&gt;</span></span></div>
+                        <div class="code-line"><span class="line-number">2</span><span>&lt;<span class="keyword">input</span></span></div>
+                        <div class="code-line"><span class="line-number">3</span><span class="indent-1"><span class="property">type</span>=<span class="string">"email"</span></span></div>
+                        <div class="code-line"><span class="line-number">4</span><span class="indent-1">[<span class="property">field</span>]=<span class="string">"form.email"</span> /&gt;</span></div>
                     </div>
                 </div>
-                <div class="code-content">
-                    <div class="code-line"><span class="line-number">1</span><span>&lt;<span class="keyword">input</span></span></div>
-                    <div class="code-line"><span class="line-number">2</span><span class="indent-1"><span class="property">type</span>=<span class="string">"email"</span></span></div>
-                    <div class="code-line"><span class="line-number">3</span><span class="indent-1">[<span class="property">field</span>]=<span class="string">"form.email"</span> /&gt;</span></div>
-                    <div class="code-line"><span class="line-number">4</span><span></span></div>
-                    <div class="code-line"><span class="line-number">5</span><span>&lt;<span class="keyword">input</span></span></div>
-                    <div class="code-line"><span class="line-number">6</span><span class="indent-1"><span class="property">type</span>=<span class="string">"text"</span></span></div>
-                    <div class="code-line"><span class="line-number">7</span><span class="indent-1">[<span class="property">field</span>]=<span class="string">"form.pseudo"</span> /&gt;</span></div>
-                </div>
-            </div>
-        </div>
 
-        <!-- Read/Write Values -->
-        <div class="code-comparison">
-            <div class="code-panel">
-                <div class="panel-header">
-                    <div class="traffic-lights">
-                        <span class="light red"></span>
-                        <span class="light yellow"></span>
-                        <span class="light green"></span>
+                <!-- Row 2: Code Block 3 - Get email value -->
+                <div class="code-panel">
+                    <div class="panel-header">
+                        <div class="traffic-lights">
+                            <span class="light red"></span>
+                            <span class="light yellow"></span>
+                            <span class="light green"></span>
+                        </div>
+                    </div>
+                    <div class="code-content">
+                        <div class="code-line"><span class="line-number">1</span><span><span class="comment">// Get email current value</span></span></div>
+                        <div class="code-line"><span class="line-number">2</span><span><span class="keyword">const</span> currentEmail =</span></div>
+                        <div class="code-line"><span class="line-number">3</span><span class="indent-1"><span class="keyword">this</span>.form.<span class="method">email</span>().<span class="method">value</span>();</span></div>
                     </div>
                 </div>
-                <div class="code-content">
-                    <div class="code-line"><span class="line-number">1</span><span><span class="comment">// Get email current value</span></span></div>
-                    <div class="code-line"><span class="line-number">2</span><span><span class="keyword">const</span> currentEmail =</span></div>
-                    <div class="code-line"><span class="line-number">3</span><span class="indent-1"><span class="keyword">this</span>.form.<span class="method">email</span>().<span class="method">value</span>();</span></div>
-                </div>
-            </div>
 
-            <div class="code-panel">
-                <div class="panel-header">
-                    <div class="traffic-lights">
-                        <span class="light red"></span>
-                        <span class="light yellow"></span>
-                        <span class="light green"></span>
+                <!-- Row 3: Code Block 4 - Change email value -->
+                <div class="code-panel">
+                    <div class="panel-header">
+                        <div class="traffic-lights">
+                            <span class="light red"></span>
+                            <span class="light yellow"></span>
+                            <span class="light green"></span>
+                        </div>
                     </div>
-                </div>
-                <div class="code-content">
-                    <div class="code-line"><span class="line-number">1</span><span><span class="comment">// Change email value</span></span></div>
-                    <div class="code-line"><span class="line-number">2</span><span><span class="keyword">this</span>.form.<span class="method">email</span>()</span></div>
-                    <div class="code-line"><span class="line-number">3</span><span class="indent-1">.value.<span class="method">set</span>(</span></div>
-                    <div class="code-line"><span class="line-number">4</span><span class="indent-2"><span class="string">'alice@wonderland.com'</span></span></div>
-                    <div class="code-line"><span class="line-number">5</span><span class="indent-1">);</span></div>
+                    <div class="code-content">
+                        <div class="code-line"><span class="line-number">1</span><span><span class="comment">// Change email value</span></span></div>
+                        <div class="code-line"><span class="line-number">2</span><span><span class="keyword">this</span>.form.<span class="method">email</span>()</span></div>
+                        <div class="code-line"><span class="line-number">3</span><span class="indent-1">.value.<span class="method">set</span>(</span></div>
+                        <div class="code-line"><span class="line-number">4</span><span class="indent-2"><span class="string">'alice@wonderland.com'</span></span></div>
+                        <div class="code-line"><span class="line-number">5</span><span class="indent-1">);</span></div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -135,3 +147,4 @@
     </div>
 </body>
 </html>
+
