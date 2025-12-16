@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signal Forms - Angular 21</title>
+    <link rel="stylesheet" href="../../styles.css">
+    <style>
+        .code-content {
+            height: auto !important;
+            min-height: auto !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="post-card">
+        <!-- Header -->
+        <div class="header">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Angular_gradient_logo.png/1200px-Angular_gradient_logo.png" alt="Angular Logo" class="dotnet-icon">
+            <div class="title">Signal Forms</div>
+            <div class="subtitle">Angular 21 - Modern Reactive Forms</div>
+        </div>
+
+        <!-- Code Comparison -->
+        <div class="code-comparison">
+            <!-- Signal Form Creation -->
+            <div class="code-panel">
+                <div class="panel-header">
+                    <div class="traffic-lights">
+                        <span class="light red"></span>
+                        <span class="light yellow"></span>
+                        <span class="light green"></span>
+                    </div>
+                </div>
+                <div class="code-content">
+                    <div class="code-line"><span class="line-number">1</span><span>signInModel = <span class="method">signal</span>&lt;<span class="type">SignInData</span>&gt;({</span></div>
+                    <div class="code-line"><span class="line-number">2</span><span class="indent-1">email: <span class="string">''</span>,</span></div>
+                    <div class="code-line"><span class="line-number">3</span><span class="indent-1">pseudo: <span class="string">''</span>,</span></div>
+                    <div class="code-line"><span class="line-number">4</span><span class="indent-1">password: <span class="string">''</span>,</span></div>
+                    <div class="code-line"><span class="line-number">5</span><span>});</span></div>
+                    <div class="code-line"><span class="line-number">6</span><span></span></div>
+                    <div class="code-line"><span class="line-number">7</span><span>form = <span class="method">form</span>(<span class="keyword">this</span>.signInModel);</span></div>
+                </div>
+            </div>
+
+            <!-- Bind to HTML -->
+            <div class="code-panel">
+                <div class="panel-header">
+                    <div class="traffic-lights">
+                        <span class="light red"></span>
+                        <span class="light yellow"></span>
+                        <span class="light green"></span>
+                    </div>
+                </div>
+                <div class="code-content">
+                    <div class="code-line"><span class="line-number">1</span><span>&lt;<span class="keyword">input</span></span></div>
+                    <div class="code-line"><span class="line-number">2</span><span class="indent-1"><span class="property">type</span>=<span class="string">"email"</span></span></div>
+                    <div class="code-line"><span class="line-number">3</span><span class="indent-1">[<span class="property">field</span>]=<span class="string">"form.email"</span> /&gt;</span></div>
+                    <div class="code-line"><span class="line-number">4</span><span></span></div>
+                    <div class="code-line"><span class="line-number">5</span><span>&lt;<span class="keyword">input</span></span></div>
+                    <div class="code-line"><span class="line-number">6</span><span class="indent-1"><span class="property">type</span>=<span class="string">"text"</span></span></div>
+                    <div class="code-line"><span class="line-number">7</span><span class="indent-1">[<span class="property">field</span>]=<span class="string">"form.pseudo"</span> /&gt;</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Read/Write Values -->
+        <div class="code-comparison">
+            <div class="code-panel">
+                <div class="panel-header">
+                    <div class="traffic-lights">
+                        <span class="light red"></span>
+                        <span class="light yellow"></span>
+                        <span class="light green"></span>
+                    </div>
+                </div>
+                <div class="code-content">
+                    <div class="code-line"><span class="line-number">1</span><span><span class="comment">// Get email current value</span></span></div>
+                    <div class="code-line"><span class="line-number">2</span><span><span class="keyword">const</span> currentEmail =</span></div>
+                    <div class="code-line"><span class="line-number">3</span><span class="indent-1"><span class="keyword">this</span>.form.<span class="method">email</span>().<span class="method">value</span>();</span></div>
+                </div>
+            </div>
+
+            <div class="code-panel">
+                <div class="panel-header">
+                    <div class="traffic-lights">
+                        <span class="light red"></span>
+                        <span class="light yellow"></span>
+                        <span class="light green"></span>
+                    </div>
+                </div>
+                <div class="code-content">
+                    <div class="code-line"><span class="line-number">1</span><span><span class="comment">// Change email value</span></span></div>
+                    <div class="code-line"><span class="line-number">2</span><span><span class="keyword">this</span>.form.<span class="method">email</span>()</span></div>
+                    <div class="code-line"><span class="line-number">3</span><span class="indent-1">.value.<span class="method">set</span>(</span></div>
+                    <div class="code-line"><span class="line-number">4</span><span class="indent-2"><span class="string">'alice@wonderland.com'</span></span></div>
+                    <div class="code-line"><span class="line-number">5</span><span class="indent-1">);</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Benefits Section -->
+        <div class="comparison-section">
+            <div class="comparison-grid">
+                <div class="comparison-column">
+                    <h3 class="rich-title"><span class="icon">✅</span>Pourquoi adopter Signal Forms ?</h3>
+                    <ul class="comparison-list rich-list">
+                        <li><span class="icon">🚀</span>Gestion moderne avec Signals</li>
+                        <li><span class="icon">⚡</span>Réactivité fine & performances</li>
+                        <li><span class="icon">✨</span>API claire et expressive</li>
+                        <li><span class="icon">🔄</span>Continuité avec Reactive Forms</li>
+                        <li><span class="icon">🎯</span>Approche tournée vers l'avenir</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div class="author-info">
+                <img src="https://www.boubaker.dev/me.png" alt="Boubaker CHIEB" class="author-avatar">
+                <div class="author-text">
+                    <div class="author-name">Boubaker CHIEB</div>
+                    <div class="author-title">Full Stack Developer | .NET & Angular</div>
+                </div>
+            </div>
+            <div class="tags">
+                <span class="tag">#Angular</span>
+                <span class="tag">#Angular21</span>
+                <span class="tag">#SignalForms</span>
+                <span class="tag">#Signals</span>
+                <span class="tag">#ReactiveForms</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

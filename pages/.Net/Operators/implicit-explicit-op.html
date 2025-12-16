@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Implicit and Explicit Operators - .NET C#</title>
+    <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+    <div class="post-card">
+        <!-- Header -->
+        <div class="header">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Logo_C_sharp.svg/1067px-Logo_C_sharp.svg.png" alt=".NET Logo" class="dotnet-icon">
+            <div class="title">🎃 Implicit and Explicit Operators 👻</div>
+            <div class="subtitle">Custom Type Conversions in .NET C# 🕷️</div>
+        </div>
+
+        <!-- Code Comparison -->
+        <div class="code-comparison">
+            <!-- Basic Examples -->
+            <div class="code-panel">
+                <div class="panel-header">
+                    <div class="traffic-lights">
+                        <span class="light red"></span>
+                        <span class="light yellow"></span>
+                        <span class="light green"></span>
+                    </div>
+                    <span class="panel-title">🦇 <span class="csharp-label">C#</span> basic-examples.cs</span>
+                </div>
+                <div class="code-content">
+                    <div class="code-line"><span class="line-number">1</span><span><span class="keyword">class</span> <span class="type">Email</span></span></div>
+                    <div class="code-line"><span class="line-number">2</span><span>{</span></div>
+                    <div class="code-line"><span class="line-number">3</span><span class="indent-1"><span class="keyword">public</span> <span class="type">string</span> <span class="property">Value</span> { <span class="keyword">get</span>; <span class="keyword">private set</span>; }</span></span></div>
+                    <div class="code-line"><span class="line-number">4</span><span class="indent-1"><span class="keyword">public</span> <span class="method">Email</span>(<span class="type">string</span> value) => <span class="property">Value</span> = value;</span></span></div>
+                    <div class="code-line"><span class="line-number">5</span><span></span></div>
+                    <div class="code-line"><span class="line-number">6</span><span class="indent-1"><span class="comment">// Implicit - No cast needed</span></span></div>
+                    <div class="code-line"><span class="line-number">7</span><span class="indent-1"><span class="keyword">public static implicit operator</span> <span class="type">string</span>(<span class="type">Email</span> email) <span class="keyword">=></span> email.<span class="property">Value</span>;</span></span></div>
+                    <div class="code-line"><span class="line-number">8</span><span></span></div>
+                    <div class="code-line"><span class="line-number">9</span><span class="indent-1"><span class="comment">// Explicit - Cast required</span></span></div>
+                    <div class="code-line"><span class="line-number">10</span><span class="indent-1"><span class="keyword">public static explicit operator</span> <span class="type">Email</span>(<span class="type">string</span> value) <span class="keyword">=></span> <span class="keyword">new</span> <span class="type">Email</span>(value);</span></span></div>
+                    <div class="code-line"><span class="line-number">11</span><span>}</span></div>
+                    <div class="code-line"><span class="line-number">12</span><span></span></div>
+                    <div class="code-line"><span class="line-number">13</span><span><span class="comment">// Basic usage examples</span></span></div>
+                    <div class="code-line"><span class="line-number">14</span><span><span class="type">Email</span> email = <span class="keyword">new</span>(<span class="string">"test@example.com"</span>);</span></span></div>
+                    <div class="code-line"><span class="line-number">15</span><span><span class="type">string</span> str = email; <span class="comment">// Implicit</span></span></div>
+                    <div class="code-line"><span class="line-number">16</span><span><span class="type">Email</span> obj = (<span class="type">Email</span>)<span class="string">"user@domain.com"</span>; <span class="comment">// Explicit</span></span></div>
+                </div>
+            </div>
+
+            <!-- LINQ Example -->
+            <div class="code-panel">
+                <div class="panel-header">
+                    <div class="traffic-lights">
+                        <span class="light red"></span>
+                        <span class="light yellow"></span>
+                        <span class="light green"></span>
+                    </div>
+                    <span class="panel-title">🎃 <span class="csharp-label">C#</span> linq-example.cs</span>
+                </div>
+                <div class="code-content">
+                    <div class="code-line"><span class="line-number">1</span><span><span class="type">List</span>&lt;<span class="type">Email</span>&gt; emails = <span class="keyword">new</span>()</span></div>
+                    <div class="code-line"><span class="line-number">2</span><span>{</span></div>
+                    <div class="code-line"><span class="line-number">3</span><span class="indent-1"><span class="keyword">new</span>(<span class="string">"user@gmail.com"</span>),</span></span></div>
+                    <div class="code-line"><span class="line-number">4</span><span class="indent-1"><span class="keyword">new</span>(<span class="string">"admin@company.org"</span>),</span></span></div>
+                    <div class="code-line"><span class="line-number">5</span><span class="indent-1"><span class="keyword">new</span>(<span class="string">"dev@startup.io"</span>)</span></span></div>
+                    <div class="code-line"><span class="line-number">6</span><span>};</span></div>
+                    <div class="code-line"><span class="line-number">7</span><span></span></div>
+                    <div class="code-line"><span class="line-number">8</span><span><span class="comment">// Extract domains using implicit operator</span></span></div>
+                    <div class="code-line"><span class="line-number">9</span><span><span class="type">var</span> domains = emails</span></div>
+                    <div class="code-line"><span class="line-number">10</span><span class="indent-1">.<span class="method">Select</span>(e => ((string)e).<span class="method">Split</span>(<span class="string">'@'</span>)[1])</span></span></div>
+                    <div class="code-line"><span class="line-number">11</span><span class="indent-1">.<span class="method">Distinct</span>()</span></span></div>
+                    <div class="code-line"><span class="line-number">12</span><span class="indent-1">.<span class="method">ToList</span>();</span></span></div>
+                    <div class="code-line"><span class="line-number">13</span><span></span></div>
+                    <div class="code-line"><span class="line-number">14</span><span><span class="comment">// Convert strings to emails using explicit</span></span></div>
+                    <div class="code-line"><span class="line-number">15</span><span><span class="type">string</span>[] rawEmails = { <span class="string">"new@test.com"</span> };</span></span></div>
+                    <div class="code-line"><span class="line-number">16</span><span><span class="type">var</span> emailObjects = rawEmails</span></span></div>
+                    <div class="code-line"><span class="line-number">17</span><span class="indent-1">.<span class="method">Select</span>(s => (<span class="type">Email</span>)s).<span class="method">ToList</span>();</span></span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Benefits Section -->
+        <div class="benefits-section">
+            <h2 class="benefits-title">🎃 Why Use Custom Operators? 👻</h2>
+            <div class="benefits-checklist">
+                <div class="benefit-item">
+                    <div class="benefit-check">✅</div>
+                    <div class="benefit-content">
+                        <h3>🕸️ Cleaner Code</h3>
+                        <p>More readable and intuitive syntax</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-check">✅</div>
+                    <div class="benefit-content">
+                        <h3>🦇 Seamless Integration</h3>
+                        <p>Works naturally with .NET APIs and LINQ</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-check">✅</div>
+                    <div class="benefit-content">
+                        <h3>🎃 Type Safety</h3>
+                        <p>Controlled conversions with compile-time checking</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-check">✅</div>
+                    <div class="benefit-content">
+                        <h3>👻 Better Performance</h3>
+                        <p>More efficient than method-based conversions</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div class="author-info">
+                <img src="https://www.boubaker.dev/me.png" alt="Boubaker CHIEB" class="author-avatar">
+                <div class="author-text">
+                    <div class="author-name">Boubaker CHIEB</div>
+                    <div class="author-title">Full Stack Developer | .NET & Angular</div>
+                </div>
+            </div>
+            <div class="tags">
+                <span class="tag">#DotNet</span>
+                <span class="tag">#CSharp</span>
+                <span class="tag">#Operators</span>
+                <span class="tag">#TypeConversion</span>
+                <span class="tag">#BestPractices</span>
+                <span class="tag">🎃#Halloween</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -34,7 +34,6 @@ body {
 }
 
 .dotnet-icon {
-    width: 120px;
     height: 120px;
     margin: 0 auto 20px;
     display: block;
@@ -91,16 +90,16 @@ body {
     border-radius: 50%;
 }
 
-.light.red { 
-    background: #ff5f56; 
+.light.red {
+    background: #ff5f56;
 }
 
-.light.yellow { 
-    background: #ffbd2e; 
+.light.yellow {
+    background: #ffbd2e;
 }
 
-.light.green { 
-    background: #27c93f; 
+.light.green {
+    background: #27c93f;
 }
 
 .panel-title {
@@ -132,37 +131,37 @@ body {
 }
 
 /* Code Indentation */
-.indent-1 { 
-    margin-left: 20px; 
+.indent-1 {
+    margin-left: 20px;
 }
 
-.indent-2 { 
-    margin-left: 40px; 
+.indent-2 {
+    margin-left: 40px;
 }
 
 /* Syntax Highlighting */
-.keyword { 
-    color: #569cd6; 
+.keyword {
+    color: #569cd6;
 }
 
-.type { 
-    color: #4ec9b0; 
+.type {
+    color: #4ec9b0;
 }
 
-.string { 
-    color: #ce9178; 
+.string {
+    color: #ce9178;
 }
 
-.comment { 
-    color: #6a9955; 
+.comment {
+    color: #6a9955;
 }
 
-.method { 
-    color: #dcdcaa; 
+.method {
+    color: #dcdcaa;
 }
 
-.property { 
-    color: #9cdcfe; 
+.property {
+    color: #9cdcfe;
 }
 
 /* Comparison Section */
@@ -285,4 +284,73 @@ body {
     border-radius: 20px;
     font-size: 13px;
     font-weight: 600;
+}
+
+.csharp-label {
+    color: #239120;
+    font-weight: bold;
+    background: linear-gradient(45deg, #239120, #09e95b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Benefits Section */
+.benefits-section {
+    padding: 30px;
+    background: linear-gradient(135deg, rgba(45, 55, 72, 0.1) 0%, rgba(74, 85, 104, 0.1) 100%);
+    border-radius: 20px;
+    margin-bottom: 90px;
+}
+
+.benefits-title {
+    text-align: center;
+    font-size: 32px;
+    color: #e2e8f0;
+    margin-bottom: 30px;
+    font-weight: 700;
+}
+
+.benefits-checklist {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.benefit-item {
+    display: flex;
+    align-items: flex-start;
+    padding: 20px;
+    background: linear-gradient(135deg, rgba(45, 55, 72, 0.4) 0%, rgba(74, 85, 104, 0.3) 100%);
+    border-radius: 12px;
+    border-left: 4px solid #48bb78;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.benefit-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(72, 187, 120, 0.2);
+}
+
+.benefit-check {
+    font-size: 24px;
+    color: #48bb78;
+    margin-right: 20px;
+    flex-shrink: 0;
+}
+
+.benefit-content h3 {
+    color: #f7fafc;
+    font-size: 20px;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.benefit-content p {
+    color: #a0aec0;
+    font-size: 16px;
+    line-height: 1.5;
+    margin: 0;
 }
